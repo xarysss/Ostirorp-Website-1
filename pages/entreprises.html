@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 
 <head>
@@ -182,7 +182,13 @@
         </div>
     </header>
 
-    <section>
+    <!-- Zone unifiée avec fond bleu électrique / sombre -->
+    <div style="background: linear-gradient(180deg, #000000 0%, rgba(0, 30, 60, 0.4) 30%, rgba(0, 60, 100, 0.3) 70%, #000000 100%); position: relative; overflow: hidden; padding-bottom: 4rem;">
+        
+        <!-- Glowing Ambient Orb -->
+        <div style="position: absolute; top: 50%; left: 50%; width: 1000px; height: 1000px; background: var(--primary); filter: blur(300px); opacity: 0.1; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;"></div>
+
+    <section style="position: relative; z-index: 2;">
         <div class="grid">
             <!-- LSPD -->
             <div class="enterprise-card" onclick="this.classList.toggle('active')">
@@ -275,6 +281,7 @@
             </div>
         </div>
     </section>
+    </div>
 
     <footer style="margin-top: 2rem; padding: 3rem 5% 2rem 5%; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; background: #000;">
         <div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2.5rem;">
