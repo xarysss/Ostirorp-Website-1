@@ -1,313 +1,160 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entreprises | Ostiro RP</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            padding: 2rem 5%;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .enterprise-card {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            cursor: pointer;
-            height: 350px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-            transition: all 0.4s ease;
-            background: #111;
-            /* Pour empêcher la sélection de texte accidentelle au clic */
-            user-select: none;
-        }
-
-        .enterprise-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0, 210, 255, 0.25);
-        }
-
-        .enterprise-img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.6s ease;
-            z-index: 1;
-        }
-
-        .enterprise-card.active .enterprise-img {
-            transform: scale(1.15);
-            filter: brightness(0.4) blur(2px);
-        }
-
-        .enterprise-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 1.5rem;
-            transition: background 0.4s ease;
-        }
-
-        .enterprise-card.active .enterprise-overlay {
-            background: rgba(0,0,0,0.7);
-        }
-
-        .enterprise-content {
-            position: relative;
-            z-index: 3;
-            text-align: center;
-        }
-
-        .enterprise-content h3 {
-            margin: 0;
-            color: var(--primary);
-            font-size: 1.8rem;
-            text-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
-            transition: transform 0.4s ease, margin-bottom 0.4s ease;
-        }
-
-        .enterprise-info {
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease 0.1s, margin-top 0.4s ease;
-        }
-
-        .enterprise-card.active .enterprise-content h3 {
-            margin-bottom: 0.5rem;
-            transform: translateY(-5px);
-        }
-
-        .enterprise-card.active .enterprise-info {
-            max-height: 300px;
-            opacity: 1;
-            margin-top: 0.5rem;
-        }
-
-        .enterprise-info p {
-            font-size: 0.95rem;
-            color: rgba(255,255,255,0.95);
-            margin-bottom: 1rem;
-            line-height: 1.5;
-        }
-
-        /* Indicateur de clic */
-        .click-hint {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(0, 210, 255, 0.2);
-            backdrop-filter: blur(5px);
-            border: 1px solid var(--primary);
-            color: #fff;
-            padding: 0.4rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            z-index: 3;
-            opacity: 0.8;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-        }
-
-        .enterprise-card.active .click-hint {
-            opacity: 0;
-        }
-
-        .header-page {
-            padding: 8rem 5% 2rem 5%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            background: #000;
-        }
-
-        .header-page h1 {
-            font-size: 4rem;
-            color: var(--primary);
-            text-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
-            margin: 0;
-        }
-
-        @media (max-width: 768px) {
-            .header-page {
-                padding-top: 6rem;
-            }
-            .grid {
-                gap: 1.5rem;
-                padding-top: 1rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entreprises | Ostiro RP</title>
+<meta name="description" content="Les entreprises et organisations d'Ostiro RP et leurs Discord de recrutement.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:title" content="Entreprises | Ostiro RP">
+<meta property="og:description" content="Les entreprises et organisations d'Ostiro RP et leurs Discord de recrutement.">
+<meta property="og:image" content="../assets/img/hero-vice-city-nuit.webp">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Sora:wght@700;800&display=swap">
+<link rel="stylesheet" href="../css/site.css">
 </head>
-
 <body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../index.html" aria-label="Ostiro RP, accueil"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.2 2 5 13.6h6.1L9.6 22l9.4-12.2h-6.2z"/></svg></span>Ostiro RP</a>
+    <nav class="nav" aria-label="Navigation principale"><a href="../index.html">Accueil</a><a href="../pages/reglement.html">Règlement</a><a href="../pages/entreprises.html" aria-current="page">Entreprises</a><a href="../pages/code-penal.html">Code pénal</a><a href="../pages/contact.html">Contact</a></nav>
+    <a class="btn btn-gold" href="../pages/boutique.html">Boutique</a>
+    <details class="menu">
+      <summary aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></summary>
+      <nav class="menu-panel" aria-label="Menu mobile"><a href="../index.html">Accueil</a><a href="../pages/reglement.html">Règlement</a><a href="../pages/entreprises.html" aria-current="page">Entreprises</a><a href="../pages/code-penal.html">Code pénal</a><a href="../pages/contact.html">Contact</a><a href="../pages/boutique.html">Boutique</a></nav>
+    </details>
+  </div>
+</header>
 
-    <nav>
-        <a href="../index.html" class="nav-logo">
-            <img src="../GTA_IMAGE/Logo_ostiroRP-removebg-preview.png" alt="Logo" style="height: 35px; width: auto; vertical-align: middle; margin-right: 10px;">
-            OSTIRO<span style="color: var(--primary);">RP</span>
-        </a>
-        <ul class="nav-links">
-            <li><a href="../index.html">Accueil</a></li>
-            <li><a href="reglement.html">Règlement</a></li>
-            <li><a href="entreprises.html" class="active">Entreprises</a></li>
-            <li><a href="illegal.html">Illégal</a></li>
-            <li><a href="code-penal.html">Code Pénal</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <a href="https://boutique.ostiro.fr" class="btn btn-primary">Boutique</a>
-    </nav>
+<main>
 
-    <header class="header-page">
-        <div class="animate-fade">
-            <h1>Vie Entreprise</h1>
-        </div>
-    </header>
-
-    <!-- Zone unifiée avec fond bleu électrique / sombre -->
-    <div style="background: linear-gradient(180deg, #000000 0%, rgba(0, 30, 60, 0.4) 30%, rgba(0, 60, 100, 0.3) 70%, #000000 100%); position: relative; overflow: hidden; padding-bottom: 4rem;">
-        
-        <!-- Glowing Ambient Orb -->
-        <div style="position: absolute; top: 50%; left: 50%; width: 1000px; height: 1000px; background: var(--primary); filter: blur(300px); opacity: 0.1; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;"></div>
-
-    <section style="position: relative; z-index: 2;">
-        <div class="grid">
-            <!-- LSPD -->
-            <div class="enterprise-card" onclick="this.classList.toggle('active')">
-                <div class="click-hint">Cliquez pour voir</div>
-                <div class="enterprise-img" style="background: url('../GTA_IMAGE/assets_photos_screenshots_port_gellhorn_Port_Gellhorn_03.jpg') center/cover;"></div>
-                <div class="enterprise-overlay">
-                    <div class="enterprise-content">
-                        <h3>LSPD</h3>
-                        <div class="enterprise-info">
-                            <p>Maintenez l'ordre et la sécurité en ville. Rejoignez les forces de l'ordre pour protéger les citoyens.</p>
-                            <a href="#" class="btn btn-outline" style="width: 100%; border-color: var(--primary); color: #fff;" onclick="event.stopPropagation();">Discord LSPD</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- EMS -->
-            <div class="enterprise-card" onclick="this.classList.toggle('active')">
-                <div class="click-hint">Cliquez pour voir</div>
-                <div class="enterprise-img" style="background: url('../GTA_IMAGE/assets_photos_screenshots_grassrivers_Grassrivers_04.jpg') center/cover;"></div>
-                <div class="enterprise-overlay">
-                    <div class="enterprise-content">
-                        <h3>LS Medical Center</h3>
-                        <div class="enterprise-info">
-                            <p>Sauvez des vies au quotidien. Les EMS sont le coeur battant de la survie en ville.</p>
-                            <a href="#" class="btn btn-outline" style="width: 100%; border-color: var(--primary); color: #fff;" onclick="event.stopPropagation();">Discord EMS</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mecano -->
-            <div class="enterprise-card" onclick="this.classList.toggle('active')">
-                <div class="click-hint">Cliquez pour voir</div>
-                <div class="enterprise-img" style="background: url('../GTA_IMAGE/assets_photos_screenshots_vice_city_Vice_City_04.jpg') center/cover;"></div>
-                <div class="enterprise-overlay">
-                    <div class="enterprise-content">
-                        <h3>Benny's Motorworks</h3>
-                        <div class="enterprise-info">
-                            <p>Passionné de mécanique ? Customisez et réparez les véhicules des citoyens.</p>
-                            <a href="#" class="btn btn-outline" style="width: 100%; border-color: var(--primary); color: #fff;" onclick="event.stopPropagation();">Discord Mécano</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Concess -->
-            <div class="enterprise-card" onclick="this.classList.toggle('active')">
-                <div class="click-hint">Cliquez pour voir</div>
-                <div class="enterprise-img" style="background: url('../GTA_IMAGE/assets_photos_screenshots_vice_city_Vice_City_08.jpg') center/cover;"></div>
-                <div class="enterprise-overlay">
-                    <div class="enterprise-content">
-                        <h3>Premium Deluxe</h3>
-                        <div class="enterprise-info">
-                            <p>Vendez le rêve sur quatre roues. Devenez le meilleur concessionnaire de la ville.</p>
-                            <a href="#" class="btn btn-outline" style="width: 100%; border-color: var(--primary); color: #fff;" onclick="event.stopPropagation();">Discord Concess</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Club -->
-            <div class="enterprise-card" onclick="this.classList.toggle('active')">
-                <div class="click-hint">Cliquez pour voir</div>
-                <div class="enterprise-img" style="background: url('../GTA_IMAGE/assets_photos_screenshots_vice_city_Vice_City_03.jpg') center/cover;"></div>
-                <div class="enterprise-overlay">
-                    <div class="enterprise-content">
-                        <h3>Vice City Club</h3>
-                        <div class="enterprise-info">
-                            <p>Gérez le club le plus branché et animez les soirées de Leonida.</p>
-                            <a href="#" class="btn btn-outline" style="width: 100%; border-color: var(--primary); color: #fff;" onclick="event.stopPropagation();">Discord Club</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Taxi -->
-            <div class="enterprise-card" onclick="this.classList.toggle('active')">
-                <div class="click-hint">Cliquez pour voir</div>
-                <div class="enterprise-img" style="background: url('../GTA_IMAGE/assets_photos_screenshots_leonida_keys_Leonida_Keys_06.jpg') center/cover;"></div>
-                <div class="enterprise-overlay">
-                    <div class="enterprise-content">
-                        <h3>Leonida Transport</h3>
-                        <div class="enterprise-info">
-                            <p>Transportez les citoyens à bon port et découvrez chaque recoin de la ville.</p>
-                            <a href="#" class="btn btn-outline" style="width: 100%; border-color: var(--primary); color: #fff;" onclick="event.stopPropagation();">Discord Taxi</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="container">
+  <header class="page-head plain">
+    <div class="copy">
+      <h1>Entreprises</h1>
+      <p class="muted">Choisis où travailler, puis rejoins leur Discord pour postuler.</p>
+      <nav class="switch" aria-label="Catégories"><a href="#legales" class="is-on">Légales <span class="muted">6</span></a><a href="#illegales">Illégales <span class="muted">3</span></a></nav>
     </div>
+  </header>
+  <section id="legales" aria-labelledby="legales-title">
+    <h2 class="group-title" id="legales-title">Légales</h2>
+    <div class="companies"><article class="company" id="lspd">
+      <figure><img src="../assets/img/lspd.webp" alt="LSPD" loading="lazy" decoding="async"></figure>
+      <div class="info">
+        <span class="kind">Forces de l'ordre</span>
+        <h3>LSPD</h3>
+        <p>Maintiens l'ordre et protège les citoyens de Leonida.</p>
+        <a class="btn btn-discord" href="https://discord.gg/ostirorp" data-discord="lspd" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.1 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7.8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord LSPD</a>
+      </div>
+    </article><article class="company" id="ems">
+      <figure><img src="../assets/img/ems.webp" alt="LS Medical Center" loading="lazy" decoding="async"></figure>
+      <div class="info">
+        <span class="kind">Secours</span>
+        <h3>LS Medical Center</h3>
+        <p>Sauve des vies au quotidien avec les EMS.</p>
+        <a class="btn btn-discord" href="https://discord.gg/ostirorp" data-discord="ems" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.1 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7.8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord LS Medical Center</a>
+      </div>
+    </article><article class="company" id="bennys">
+      <figure><img src="../assets/img/bennys.webp" alt="Benny's Motorworks" loading="lazy" decoding="async"></figure>
+      <div class="info">
+        <span class="kind">Mécanique</span>
+        <h3>Benny's Motorworks</h3>
+        <p>Répare et customise les véhicules de la ville.</p>
+        <a class="btn btn-discord" href="https://discord.gg/ostirorp" data-discord="bennys" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.1 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7.8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord Benny's Motorworks</a>
+      </div>
+    </article><article class="company" id="premium-deluxe">
+      <figure><img src="../assets/img/premium-deluxe.webp" alt="Premium Deluxe" loading="lazy" decoding="async"></figure>
+      <div class="info">
+        <span class="kind">Concession</span>
+        <h3>Premium Deluxe</h3>
+        <p>Vends le rêve sur quatre roues.</p>
+        <a class="btn btn-discord" href="https://discord.gg/ostirorp" data-discord="premium-deluxe" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.1 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7.8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord Premium Deluxe</a>
+      </div>
+    </article><article class="company" id="vice-city-club">
+      <figure><img src="../assets/img/vice-city-club.webp" alt="Vice City Club" loading="lazy" decoding="async"></figure>
+      <div class="info">
+        <span class="kind">Club et soirées</span>
+        <h3>Vice City Club</h3>
+        <p>Gère le club le plus couru de Leonida.</p>
+        <a class="btn btn-discord" href="https://discord.gg/ostirorp" data-discord="vice-city-club" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.1 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7.8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord Vice City Club</a>
+      </div>
+    </article><article class="company" id="leonida-transport">
+      <figure><img src="../assets/img/leonida-transport.webp" alt="Leonida Transport" loading="lazy" decoding="async"></figure>
+      <div class="info">
+        <span class="kind">Taxi</span>
+        <h3>Leonida Transport</h3>
+        <p>Conduis les citoyens dans chaque recoin de la ville.</p>
+        <a class="btn btn-discord" href="https://discord.gg/ostirorp" data-discord="leonida-transport" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.1 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7.8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord Leonida Transport</a>
+      </div>
+    </article></div>
+  </section>
+  <section id="illegales" class="dark-zone" aria-labelledby="illegales-title">
+    <h2 class="group-title" id="illegales-title">Illégales <span>Recrutement en RP uniquement</span></h2>
+    <div class="companies"><article class="company is-dark" id="zoe-pound">
+      <figure><img src="../assets/img/zoe-pound.webp" alt="Zoe Pound" loading="lazy" decoding="async"></figure>
+      <div class="info">
+        <span class="kind">Little Haiti</span>
+        <h3>Zoe Pound</h3>
+        <p>Trafic d'armes et réputation impitoyable dans la rue.</p>
+        <a class="btn btn-discord" href="https://discord.gg/ostirorp" data-discord="zoe-pound" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.1 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7.8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord Zoe Pound</a>
+      </div>
+    </article><article class="company is-dark" id="vice-city-kings">
+      <figure><img src="../assets/img/vice-city-kings.webp" alt="Vice City Kings" loading="lazy" decoding="async"></figure>
+      <div class="info">
+        <span class="kind">Gang latino</span>
+        <h3>Vice City Kings</h3>
+        <p>Structurés et unis, ils tiennent les quartiers sud.</p>
+        <a class="btn btn-discord" href="https://discord.gg/ostirorp" data-discord="vice-city-kings" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.1 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7.8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord Vice City Kings</a>
+      </div>
+    </article><article class="company is-dark" id="cartel-leonida">
+      <figure><img src="../assets/img/cartel-leonida.webp" alt="Cartel de Leonida" loading="lazy" decoding="async"></figure>
+      <div class="info">
+        <span class="kind">Cartel</span>
+        <h3>Cartel de Leonida</h3>
+        <p>Import-export à grande échelle, depuis les marécages.</p>
+        <a class="btn btn-discord" href="https://discord.gg/ostirorp" data-discord="cartel-leonida" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.1 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7.8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Discord Cartel de Leonida</a>
+      </div>
+    </article></div>
+  </section>
+</div>
 
-    <footer style="margin-top: 2rem; padding: 3rem 5% 2rem 5%; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; background: #000;">
-        <div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2.5rem;">
-            
-            <!-- Liens Légaux et Contact -->
-            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 3rem; text-transform: uppercase;">
-                <a href="contact.html" style="color: #fff; text-decoration: none; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: 1px; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='#fff'">Contact</a>
-                <a href="#" style="color: #fff; text-decoration: none; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: 1px; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='#fff'">CGV</a>
-                <a href="#" style="color: #fff; text-decoration: none; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: 1px; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='#fff'">Mentions Légales</a>
-                <a href="#" style="color: #fff; text-decoration: none; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: 1px; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='#fff'">Politique de Confidentialité</a>
-            </div>
+</main>
 
-            <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
-                <!-- Logo -->
-                <a href="../index.html" style="display: inline-block;">
-                    <img src="../GTA_IMAGE/Logo_ostiroRP-removebg-preview.png" alt="Ostiro RP Logo" style="height: 45px; filter: drop-shadow(0 0 10px rgba(0,210,255,0.3));">
-                </a>
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a class="brand" href="../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.2 2 5 13.6h6.1L9.6 22l9.4-12.2h-6.2z"/></svg></span>Ostiro RP</a>
+        <p class="muted" style="margin-top:16px;max-width:36ch">Serveur roleplay francophone. Rejoins-nous sur le Discord pour toute question.</p>
+      </div>
+      <nav aria-label="Le serveur">
+        <span class="foot-title">Le serveur</span>
+        <a href="../pages/reglement.html">Règlement</a>
+        <a href="../pages/entreprises.html">Entreprises</a>
+        <a href="../pages/boutique.html">Boutique</a>
+        <a href="../pages/code-penal.html">Code pénal</a>
+        <a href="../pages/contact.html">Contact</a>
+      </nav>
+      <nav aria-label="Informations légales">
+        <span class="foot-title">Infos</span>
+        <a href="../pages/cgv.html">CGV</a>
+        <a href="../pages/mentions-legales.html">Mentions légales</a>
+        <a href="../pages/politique-confidentialite.html">Confidentialité</a>
+      </nav>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 Ostiro RP. Site réalisé par Ostiro Network.</span>
+      <span>Images de GTA VI, propriété de Rockstar Games. Serveur non affilié à Rockstar Games.</span>
+    </div>
+  </div>
+</footer>
 
-                <!-- Copyright -->
-                <p style="color: rgba(255,255,255,0.4); font-size: 0.85rem; font-weight: 500; margin: 0;">
-                    &copy; 2026 OstiroRP – Site réalisé par <span style="color: var(--primary); font-weight: 700;">OSTIRONETWORK</span>
-                </p>
-            </div>
-        </div>
-    </footer>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="../js/config.js" defer></script>
+<script src="../js/site.js" defer></script>
 </body>
-
 </html>
