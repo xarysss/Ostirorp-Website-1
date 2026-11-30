@@ -462,3 +462,6 @@ body::before {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
   .peek { display: none; }
 }
+
+/* Logo doré */
+.brand-logo { width: auto; height: 40px; filter: drop-shadow(0 4px 12px rgba(227, 179, 65, .25)); }
